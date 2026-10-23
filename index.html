@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learn German</title>
+  <meta name="theme-color" content="#f4f8fc">
+  <title>Lerne Deutsch</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,12 +16,15 @@
     <div class="brand">
       <div class="logo">🇩🇪</div>
       <div>
-        <h1>Learn German</h1>
+        <h1>Lerne Deutsch</h1>
         <p>Build your German vocabulary</p>
       </div>
     </div>
 
-    <button id="soundBtn" class="sound" title="Toggle sound">🔊</button>
+    <div class="header-actions">
+      <button id="themeBtn" class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
+      <button id="soundBtn" class="icon-button sound" type="button" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+    </div>
   </header>
 
   <section class="hero">
@@ -28,7 +32,7 @@
       <span class="badge">GERMAN VOCABULARY</span>
 
       <h2>
-        Learn German<br>
+        Lerne Deutsch<br>
         <span>one word at a time.</span>
       </h2>
 
@@ -44,14 +48,12 @@
   <nav class="modes">
 
     <button class="mode active" data-mode="de-en">
-      <span>🇩🇪 → 🇬🇧</span>
-      <b>German → English</b>
+      <b>Deutsch → English</b>
       <small>Translate German words</small>
     </button>
 
     <button class="mode" data-mode="en-de">
-      <span>🇬🇧 → 🇩🇪</span>
-      <b>English → German</b>
+      <b>English → Deutsch</b>
       <small>Find the German word</small>
     </button>
 
@@ -96,7 +98,7 @@
 
     <div class="practice-head">
       <div>
-        <span id="modeLabel">German → English</span>
+        <span id="modeLabel">Deutsch → English</span>
         <h3 id="question">Was bedeutet dieses Wort?</h3>
       </div>
 
@@ -126,7 +128,7 @@
   </main>
 
   <footer>
-    <span>Learn German</span>
+    <span>Lerne Deutsch</span>
     <span>•</span>
     <span id="wordCount">0 words</span>
   </footer>

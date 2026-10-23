@@ -207,6 +207,424 @@ const words = [
   ["warm", "warm", "Adjectives", ""]
 ];
 
+const additionalWords = [
+  // GREETINGS
+  ["Guten Morgen", "good morning", "Greetings", ""],
+  ["Guten Abend", "good evening", "Greetings", ""],
+  ["Gute Nacht", "good night", "Greetings", ""],
+  ["Auf Wiedersehen", "goodbye (formal)", "Greetings", ""],
+  ["Bis später", "see you later", "Greetings", ""],
+  ["Wie geht's?", "how are you?", "Greetings", ""],
+  ["Sehr gut", "very well", "Greetings", ""],
+  ["Entschuldigung", "excuse me / sorry", "Greetings", ""],
+
+  // TIME
+  ["Minute", "minute", "Time", "die"],
+  ["Stunde", "hour", "Time", "die"],
+  ["Woche", "week", "Time", "die"],
+  ["Monat", "month", "Time", "der"],
+  ["Jahr", "year", "Time", "das"],
+  ["Zeit", "time", "Time", "die"],
+  ["Kalender", "calendar", "Time", "der"],
+  ["Uhrzeit", "time of day", "Time", "die"],
+
+  // EXTENDED FAMILY
+  ["Eltern", "parents", "Family", "die"],
+  ["Großvater", "grandfather", "Family", "der"],
+  ["Großmutter", "grandmother", "Family", "die"],
+  ["Großeltern", "grandparents", "Family", "die"],
+  ["Onkel", "uncle", "Family", "der"],
+  ["Tante", "aunt", "Family", "die"],
+  ["Cousin", "male cousin", "Family", "der"],
+  ["Cousine", "female cousin", "Family", "die"],
+
+  // PEOPLE
+  ["Nachbar", "male neighbor", "People", "der"],
+  ["Nachbarin", "female neighbor", "People", "die"],
+  ["Kollege", "male colleague", "People", "der"],
+  ["Kollegin", "female colleague", "People", "die"],
+  ["Kunde", "customer", "People", "der"],
+  ["Gast", "guest", "People", "der"],
+  ["Polizist", "police officer", "People", "der"],
+  ["Künstler", "artist", "People", "der"],
+
+  // MEALS
+  ["Frühstück", "breakfast", "Meals", "das"],
+  ["Mittagessen", "lunch", "Meals", "das"],
+  ["Abendessen", "dinner", "Meals", "das"],
+  ["Nachtisch", "dessert", "Meals", "der"],
+  ["Honig", "honey", "Meals", "der"],
+  ["Mehl", "flour", "Meals", "das"],
+  ["Wurst", "sausage", "Meals", "die"],
+  ["Nudel", "noodle", "Meals", "die"],
+
+  // COOKING
+  ["Topf", "pot", "Cooking", "der"],
+  ["Pfanne", "frying pan", "Cooking", "die"],
+  ["Teller", "plate", "Cooking", "der"],
+  ["Tasse", "cup", "Cooking", "die"],
+  ["Glas", "glass", "Cooking", "das"],
+  ["Löffel", "spoon", "Cooking", "der"],
+  ["Gabel", "fork", "Cooking", "die"],
+  ["Messer", "knife", "Cooking", "das"],
+
+  // DRINKS
+  ["Wasser", "water", "Drinks", "das"],
+  ["Kaffee", "coffee", "Drinks", "der"],
+  ["Tee", "tea", "Drinks", "der"],
+  ["Saft", "juice", "Drinks", "der"],
+  ["Wein", "wine", "Drinks", "der"],
+  ["Bier", "beer", "Drinks", "das"],
+  ["Limonade", "lemonade", "Drinks", "die"],
+  ["Kakao", "cocoa", "Drinks", "der"],
+
+  // FRUIT
+  ["Ananas", "pineapple", "Fruits", "die"],
+  ["Mango", "mango", "Fruits", "die"],
+  ["Himbeere", "raspberry", "Fruits", "die"],
+  ["Blaubeere", "blueberry", "Fruits", "die"],
+  ["Melone", "melon", "Fruits", "die"],
+  ["Kiwi", "kiwi", "Fruits", "die"],
+  ["Aprikose", "apricot", "Fruits", "die"],
+  ["Pflaume", "plum", "Fruits", "die"],
+
+  // VEGETABLES
+  ["Erbse", "pea", "Vegetables", "die"],
+  ["Bohne", "bean", "Vegetables", "die"],
+  ["Kürbis", "pumpkin", "Vegetables", "der"],
+  ["Pilz", "mushroom", "Vegetables", "der"],
+  ["Mais", "corn", "Vegetables", "der"],
+  ["Kohl", "cabbage", "Vegetables", "der"],
+  ["Sellerie", "celery", "Vegetables", "der"],
+  ["Rettich", "radish", "Vegetables", "der"],
+
+  // ROOMS
+  ["Küche", "kitchen", "Rooms", "die"],
+  ["Schlafzimmer", "bedroom", "Rooms", "das"],
+  ["Badezimmer", "bathroom", "Rooms", "das"],
+  ["Wohnzimmer", "living room", "Rooms", "das"],
+  ["Kinderzimmer", "children's room", "Rooms", "das"],
+  ["Büro", "office", "Rooms", "das"],
+  ["Flur", "hallway", "Rooms", "der"],
+  ["Balkon", "balcony", "Rooms", "der"],
+
+  // FURNITURE
+  ["Sofa", "sofa", "Furniture", "das"],
+  ["Schreibtisch", "desk", "Furniture", "der"],
+  ["Regal", "shelf", "Furniture", "das"],
+  ["Schrank", "wardrobe / cabinet", "Furniture", "der"],
+  ["Lampe", "lamp", "Furniture", "die"],
+  ["Teppich", "rug", "Furniture", "der"],
+  ["Spiegel", "mirror", "Furniture", "der"],
+  ["Vorhang", "curtain", "Furniture", "der"],
+
+  // HOUSEHOLD
+  ["Waschmaschine", "washing machine", "Household", "die"],
+  ["Kühlschrank", "refrigerator", "Household", "der"],
+  ["Staubsauger", "vacuum cleaner", "Household", "der"],
+  ["Besen", "broom", "Household", "der"],
+  ["Decke", "blanket", "Household", "die"],
+  ["Kissen", "pillow", "Household", "das"],
+  ["Seife", "soap", "Household", "die"],
+  ["Handtuch", "towel", "Household", "das"],
+
+  // CLOTHING
+  ["Pullover", "sweater", "Clothes", "der"],
+  ["Rock", "skirt", "Clothes", "der"],
+  ["Mantel", "coat", "Clothes", "der"],
+  ["Anzug", "suit", "Clothes", "der"],
+  ["Bluse", "blouse", "Clothes", "die"],
+  ["Stiefel", "boot", "Clothes", "der"],
+  ["Handschuh", "glove", "Clothes", "der"],
+  ["Schal", "scarf", "Clothes", "der"],
+
+  // ACCESSORIES
+  ["Brille", "glasses", "Accessories", "die"],
+  ["Ring", "ring", "Accessories", "der"],
+  ["Kette", "necklace", "Accessories", "die"],
+  ["Ohrring", "earring", "Accessories", "der"],
+  ["Geldbörse", "wallet", "Accessories", "die"],
+  ["Regenschirm", "umbrella", "Accessories", "der"],
+  ["Rucksack", "backpack", "Accessories", "der"],
+  ["Armbanduhr", "wristwatch", "Accessories", "die"],
+
+  // ANIMALS
+  ["Löwe", "lion", "Animals", "der"],
+  ["Elefant", "elephant", "Animals", "der"],
+  ["Affe", "monkey", "Animals", "der"],
+  ["Fuchs", "fox", "Animals", "der"],
+  ["Wolf", "wolf", "Animals", "der"],
+  ["Schaf", "sheep", "Animals", "das"],
+  ["Ziege", "goat", "Animals", "die"],
+  ["Schildkröte", "turtle", "Animals", "die"],
+
+  // BIRDS AND INSECTS
+  ["Ente", "duck", "Animals", "die"],
+  ["Huhn", "chicken", "Animals", "das"],
+  ["Adler", "eagle", "Animals", "der"],
+  ["Schmetterling", "butterfly", "Animals", "der"],
+  ["Biene", "bee", "Animals", "die"],
+  ["Ameise", "ant", "Animals", "die"],
+  ["Fliege", "fly", "Animals", "die"],
+  ["Spinne", "spider", "Animals", "die"],
+
+  // NATURE
+  ["Wald", "forest", "Nature", "der"],
+  ["Berg", "mountain", "Nature", "der"],
+  ["Fluss", "river", "Nature", "der"],
+  ["See", "lake", "Nature", "der"],
+  ["Meer", "sea", "Nature", "das"],
+  ["Strand", "beach", "Nature", "der"],
+  ["Insel", "island", "Nature", "die"],
+  ["Wüste", "desert", "Nature", "die"],
+
+  // WEATHER
+  ["Wetter", "weather", "Weather", "das"],
+  ["Temperatur", "temperature", "Weather", "die"],
+  ["Gewitter", "thunderstorm", "Weather", "das"],
+  ["Nebel", "fog", "Weather", "der"],
+  ["Eis", "ice", "Weather", "das"],
+  ["Hagel", "hail", "Weather", "der"],
+  ["Sturm", "storm", "Weather", "der"],
+  ["Schatten", "shade", "Weather", "der"],
+
+  // TRAVEL
+  ["Reise", "journey", "Travel", "die"],
+  ["Urlaub", "vacation", "Travel", "der"],
+  ["Pass", "passport", "Travel", "der"],
+  ["Koffer", "suitcase", "Travel", "der"],
+  ["Fahrkarte", "ticket", "Travel", "die"],
+  ["Landkarte", "map", "Travel", "die"],
+  ["Reiseführer", "travel guide", "Travel", "der"],
+  ["Gepäck", "luggage", "Travel", "das"],
+
+  // TRANSPORT
+  ["U-Bahn", "underground train", "Transport", "die"],
+  ["Straßenbahn", "tram", "Transport", "die"],
+  ["Haltestelle", "stop / station", "Transport", "die"],
+  ["Ampel", "traffic light", "Transport", "die"],
+  ["Brücke", "bridge", "Transport", "die"],
+  ["Weg", "path / way", "Transport", "der"],
+  ["Fahrzeug", "vehicle", "Transport", "das"],
+  ["Motor", "engine", "Transport", "der"],
+
+  // CITY
+  ["Dorf", "village", "Places", "das"],
+  ["Markt", "market", "Places", "der"],
+  ["Bibliothek", "library", "Places", "die"],
+  ["Museum", "museum", "Places", "das"],
+  ["Kirche", "church", "Places", "die"],
+  ["Apotheke", "pharmacy", "Places", "die"],
+  ["Bäckerei", "bakery", "Places", "die"],
+  ["Post", "post office", "Places", "die"],
+
+  // SHOPPING
+  ["Geschäft", "shop / store", "Shopping", "das"],
+  ["Preis", "price", "Shopping", "der"],
+  ["Geld", "money", "Shopping", "das"],
+  ["Münze", "coin", "Shopping", "die"],
+  ["Schein", "banknote", "Shopping", "der"],
+  ["Angebot", "special offer", "Shopping", "das"],
+  ["Quittung", "receipt", "Shopping", "die"],
+  ["Kasse", "checkout / cash register", "Shopping", "die"],
+
+  // SCHOOL
+  ["Klasse", "classroom / class", "Education", "die"],
+  ["Schüler", "male student", "Education", "der"],
+  ["Schülerin", "female student", "Education", "die"],
+  ["Hausaufgabe", "homework assignment", "Education", "die"],
+  ["Prüfung", "exam", "Education", "die"],
+  ["Frage", "question", "Education", "die"],
+  ["Antwort", "answer", "Education", "die"],
+  ["Wörterbuch", "dictionary", "Education", "das"],
+
+  // WORK
+  ["Beruf", "profession", "Work", "der"],
+  ["Firma", "company", "Work", "die"],
+  ["Termin", "appointment", "Work", "der"],
+  ["Besprechung", "meeting", "Work", "die"],
+  ["Chef", "boss", "Work", "der"],
+  ["Gehalt", "salary", "Work", "das"],
+  ["Pause", "break", "Work", "die"],
+  ["Aufgabe", "task", "Work", "die"],
+
+  // HEALTH
+  ["Krankheit", "illness", "Health", "die"],
+  ["Medizin", "medicine", "Health", "die"],
+  ["Rezept", "prescription / recipe", "Health", "das"],
+  ["Schmerz", "pain", "Health", "der"],
+  ["Fieber", "fever", "Health", "das"],
+  ["Husten", "cough", "Health", "der"],
+  ["Erkältung", "cold (illness)", "Health", "die"],
+  ["Gesundheit", "health", "Health", "die"],
+
+  // BODY
+  ["Schulter", "shoulder", "Body", "die"],
+  ["Knie", "knee", "Body", "das"],
+  ["Ellbogen", "elbow", "Body", "der"],
+  ["Hals", "neck / throat", "Body", "der"],
+  ["Lippe", "lip", "Body", "die"],
+  ["Zunge", "tongue", "Body", "die"],
+  ["Lunge", "lung", "Body", "die"],
+  ["Magen", "stomach", "Body", "der"],
+
+  // EMOTIONS
+  ["glücklich", "happy", "Emotions", ""],
+  ["traurig", "sad", "Emotions", ""],
+  ["müde", "tired", "Emotions", ""],
+  ["wütend", "angry", "Emotions", ""],
+  ["nervös", "nervous", "Emotions", ""],
+  ["zufrieden", "satisfied", "Emotions", ""],
+  ["überrascht", "surprised", "Emotions", ""],
+  ["ängstlich", "afraid", "Emotions", ""],
+
+  // MOVEMENT VERBS
+  ["laufen", "to run / walk", "Verbs", ""],
+  ["fahren", "to drive / travel", "Verbs", ""],
+  ["fliegen", "to fly", "Verbs", ""],
+  ["reisen", "to travel", "Verbs", ""],
+  ["ankommen", "to arrive", "Verbs", ""],
+  ["abfahren", "to depart", "Verbs", ""],
+  ["steigen", "to climb / get on", "Verbs", ""],
+  ["schwimmen", "to swim", "Verbs", ""],
+
+  // COMMUNICATION VERBS
+  ["fragen", "to ask", "Verbs", ""],
+  ["antworten", "to answer", "Verbs", ""],
+  ["erzählen", "to tell / narrate", "Verbs", ""],
+  ["erklären", "to explain", "Verbs", ""],
+  ["verstehen", "to understand", "Verbs", ""],
+  ["wiederholen", "to repeat", "Verbs", ""],
+  ["buchstabieren", "to spell", "Verbs", ""],
+  ["telefonieren", "to make a phone call", "Verbs", ""],
+
+  // DAILY VERBS
+  ["aufstehen", "to get up", "Verbs", ""],
+  ["duschen", "to shower", "Verbs", ""],
+  ["waschen", "to wash", "Verbs", ""],
+  ["öffnen", "to open", "Verbs", ""],
+  ["schließen", "to close", "Verbs", ""],
+  ["warten", "to wait", "Verbs", ""],
+  ["helfen", "to help", "Verbs", ""],
+  ["brauchen", "to need", "Verbs", ""],
+
+  // COOKING VERBS
+  ["kochen", "to cook", "Verbs", ""],
+  ["backen", "to bake", "Verbs", ""],
+  ["schneiden", "to cut", "Verbs", ""],
+  ["bestellen", "to order", "Verbs", ""],
+  ["probieren", "to try / taste", "Verbs", ""],
+  ["bezahlen", "to pay", "Verbs", ""],
+  ["nehmen", "to take", "Verbs", ""],
+  ["bringen", "to bring", "Verbs", ""],
+
+  // ADJECTIVES
+  ["teuer", "expensive", "Adjectives", ""],
+  ["billig", "cheap", "Adjectives", ""],
+  ["leicht", "light / easy", "Adjectives", ""],
+  ["schwer", "heavy / difficult", "Adjectives", ""],
+  ["laut", "loud", "Adjectives", ""],
+  ["leise", "quiet", "Adjectives", ""],
+  ["stark", "strong", "Adjectives", ""],
+  ["wichtig", "important", "Adjectives", ""],
+
+  // COLORS
+  ["Grau", "gray", "Colors", ""],
+  ["Türkis", "turquoise", "Colors", ""],
+  ["Ceruleanblau", "cerulean blue", "Colors", ""],
+  ["Tiefschwarz", "jet black", "Colors", ""],
+  ["Neonrosa", "neon rose", "Colors", ""],
+  ["Dunkelblau", "dark blue", "Colors", ""],
+  ["Hellgrün", "light green", "Colors", ""],
+  ["Gold", "gold", "Colors", ""],
+
+  // NUMBERS
+  ["null", "zero", "Numbers", ""],
+  ["elf", "eleven", "Numbers", ""],
+  ["zwölf", "twelve", "Numbers", ""],
+  ["dreizehn", "thirteen", "Numbers", ""],
+  ["vierzehn", "fourteen", "Numbers", ""],
+  ["fünfzehn", "fifteen", "Numbers", ""],
+  ["zwanzig", "twenty", "Numbers", ""],
+  ["hundert", "one hundred", "Numbers", ""],
+
+  // DAYS AND MONTHS
+  ["Montag", "Monday", "Time", "der"],
+  ["Dienstag", "Tuesday", "Time", "der"],
+  ["Mittwoch", "Wednesday", "Time", "der"],
+  ["Donnerstag", "Thursday", "Time", "der"],
+  ["Freitag", "Friday", "Time", "der"],
+  ["Samstag", "Saturday", "Time", "der"],
+  ["Sonntag", "Sunday", "Time", "der"],
+  ["Februar", "February", "Time", "der"],
+
+  // HOBBIES
+  ["Hobby", "hobby", "Hobbies", "das"],
+  ["Musik", "music", "Hobbies", "die"],
+  ["Gitarre", "guitar", "Hobbies", "die"],
+  ["Klavier", "piano", "Hobbies", "das"],
+  ["Foto", "photo", "Hobbies", "das"],
+  ["Kamera", "camera", "Hobbies", "die"],
+  ["Garten", "garden", "Hobbies", "der"],
+  ["Schach", "chess", "Hobbies", "das"],
+
+  // SPORTS
+  ["Fußball", "football / soccer", "Sports", "der"],
+  ["Basketball", "basketball", "Sports", "der"],
+  ["Tennis", "tennis", "Sports", "das"],
+  ["Sport", "sport", "Sports", "der"],
+  ["Mannschaft", "team", "Sports", "die"],
+  ["Spiel", "game", "Sports", "das"],
+  ["Schwimmbad", "swimming pool", "Sports", "das"],
+  ["Training", "training", "Sports", "das"],
+
+  // TECHNOLOGY
+  ["Internet", "internet", "Technology", "das"],
+  ["Webseite", "website", "Technology", "die"],
+  ["E-Mail", "email", "Technology", "die"],
+  ["Nachricht", "message", "Technology", "die"],
+  ["Bildschirm", "screen", "Technology", "der"],
+  ["Tastatur", "keyboard", "Technology", "die"],
+  ["Passwort", "password", "Technology", "das"],
+  ["Ladegerät", "charger", "Technology", "das"],
+
+  // DIRECTIONS
+  ["links", "left", "Directions", ""],
+  ["rechts", "right", "Directions", ""],
+  ["geradeaus", "straight ahead", "Directions", ""],
+  ["hier", "here", "Directions", ""],
+  ["dort", "there", "Directions", ""],
+  ["neben", "next to", "Directions", ""],
+  ["zwischen", "between", "Directions", ""],
+  ["gegenüber", "opposite", "Directions", ""],
+
+  // ABSTRACT NOUNS
+  ["Idee", "idea", "Basics", "die"],
+  ["Problem", "problem", "Basics", "das"],
+  ["Grund", "reason", "Basics", "der"],
+  ["Beispiel", "example", "Basics", "das"],
+  ["Wort", "word", "Basics", "das"],
+  ["Sprache", "language", "Basics", "die"],
+  ["Fehler", "mistake", "Basics", "der"],
+  ["Glück", "luck / happiness", "Basics", "das"],
+
+  // USEFUL WORDS
+  ["immer", "always", "Basics", ""],
+  ["manchmal", "sometimes", "Basics", ""],
+  ["nie", "never", "Basics", ""],
+  ["heute", "today", "Basics", ""],
+  ["morgen", "tomorrow", "Basics", ""],
+  ["gestern", "yesterday", "Basics", ""],
+  ["zusammen", "together", "Basics", ""],
+  ["allein", "alone", "Basics", ""]
+];
+
+words.push(...additionalWords);
+
+if (words.length !== 500) {
+  throw new Error(`Expected 500 vocabulary entries, got ${words.length}.`);
+}
+
 
 /* =========================================
    DOM ELEMENTS
@@ -215,6 +633,7 @@ const words = [
 const modeButtons = document.querySelectorAll(".mode");
 
 const soundBtn = document.getElementById("soundBtn");
+const themeBtn = document.getElementById("themeBtn");
 const skipBtn = document.getElementById("skipBtn");
 const nextBtn = document.getElementById("nextBtn");
 
@@ -280,12 +699,12 @@ let soundEnabled = true;
 
 const modeInfo = {
   "de-en": {
-    label: "German → English",
+    label: "Deutsch → English",
     question: "Was bedeutet dieses Wort?"
   },
 
   "en-de": {
-    label: "English → German",
+    label: "English → Deutsch",
     question: "Wie heißt dieses Wort auf Deutsch?"
   },
 
@@ -305,6 +724,19 @@ const modeInfo = {
   }
 };
 
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeBtn.textContent = isDark ? "☀️" : "🌙";
+  themeBtn.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light mode" : "Switch to dark mode"
+  );
+  themeBtn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+  localStorage.setItem("learn-german-theme", isDark ? "dark" : "light");
+}
+
+applyTheme(localStorage.getItem("learn-german-theme") === "dark" ? "dark" : "light");
 
 /* =========================================
    INITIAL SETUP
@@ -821,6 +1253,13 @@ function updateStats() {
 /* =========================================
    SOUND
    ========================================= */
+
+themeBtn.addEventListener("click", () => {
+  const nextTheme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+
+  applyTheme(nextTheme);
+});
 
 soundBtn.addEventListener("click", () => {
 
