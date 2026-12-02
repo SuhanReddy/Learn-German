@@ -14,124 +14,103 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="logo">🇩🇪</div>
-      <div>
-        <h1>Lerne Deutsch</h1>
-        <p>Build your German vocabulary</p>
-      </div>
+      <h1>Lerne Deutsch</h1>
     </div>
 
     <div class="header-actions">
       <button id="themeBtn" class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
-      <button id="soundBtn" class="icon-button sound" type="button" title="Toggle sound" aria-label="Toggle sound">🔊</button>
     </div>
   </header>
 
-  <section class="hero">
-    <div>
-      <span class="badge">GERMAN VOCABULARY</span>
+  <section class="quiz-picker" aria-labelledby="quizPickerTitle">
+    <h2 id="quizPickerTitle">Choose a quiz type:</h2>
 
-      <h2>
-        Lerne Deutsch<br>
-        <span>one word at a time.</span>
-      </h2>
-
-      <p>
-        Practice vocabulary, translations and German articles
-        with fun interactive exercises.
-      </p>
-    </div>
-
-    <div class="hero-emoji">🗣️</div>
-  </section>
-
-  <nav class="modes">
-
-    <button class="mode active" data-mode="de-en">
-      <b>Deutsch → English</b>
-      <small>Translate German words</small>
-    </button>
-
-    <button class="mode" data-mode="en-de">
-      <b>English → Deutsch</b>
-      <small>Find the German word</small>
-    </button>
-
-    <button class="mode" data-mode="quiz">
-      <span>🎯</span>
-      <b>4 Option Quiz</b>
-      <small>Choose the correct answer</small>
-    </button>
-
-    <button class="mode" data-mode="article">
-      <span>🧩</span>
-      <b>Article Practice</b>
-      <small>der · die · das</small>
-    </button>
-
-    <button class="mode" data-mode="mixed">
-      <span>⚡</span>
-      <b>Mixed Practice</b>
-      <small>A little bit of everything</small>
-    </button>
-
-  </nav>
-
-  <section class="stats">
-    <div>
-      <strong id="score">0</strong>
-      <span>Score</span>
-    </div>
-
-    <div>
-      <strong id="streak">0</strong>
-      <span>Streak</span>
-    </div>
-
-    <div>
-      <strong id="progress">1/1</strong>
-      <span>Progress</span>
-    </div>
-  </section>
-
-  <main class="practice">
-
-    <div class="practice-head">
-      <div>
-        <span id="modeLabel">Deutsch → English</span>
-        <h3 id="question">Was bedeutet dieses Wort?</h3>
-      </div>
-
-      <button id="skipBtn" class="skip">Skip →</button>
-    </div>
-
-    <div class="word-card">
-
-      <span id="category" class="category">Basics</span>
-
-      <div id="prompt" class="prompt">Hallo</div>
-
-      <div id="subPrompt" class="sub-prompt">
-        What does this mean?
-      </div>
-
-      <div id="answers" class="answers"></div>
-
-      <div id="feedback" class="feedback"></div>
-
-      <button id="nextBtn" class="next" hidden>
-        Next word →
+    <nav class="modes" aria-label="Quiz types">
+      <button class="mode" data-mode="de-en">
+        <b>Deutsch → English</b>
+        <small>Translate German words</small>
       </button>
 
-    </div>
+      <button class="mode" data-mode="en-de">
+        <b>English → Deutsch</b>
+        <small>Find the German word</small>
+      </button>
 
-  </main>
+      <button class="mode" data-mode="quiz">
+        <b>4 Option Quiz</b>
+        <small>Choose the correct answer</small>
+      </button>
 
-  <footer>
-    <span>Lerne Deutsch</span>
-    <span>•</span>
-    <span id="wordCount">0 words</span>
-  </footer>
+      <button class="mode" data-mode="article">
+        <b>Article Practice</b>
+        <small>der · die · das</small>
+      </button>
+
+      <button class="mode" data-mode="mixed">
+        <b>Mixed Practice</b>
+        <small>A little bit of everything</small>
+      </button>
+    </nav>
+  </section>
+
+  <section id="quizScreen" class="quiz-screen" hidden>
+    <section class="stats" aria-label="Your practice stats">
+      <div>
+        <strong id="score">0</strong>
+        <span>Score</span>
+      </div>
+
+      <div>
+        <strong id="streak">0</strong>
+        <span>Streak</span>
+      </div>
+
+      <div>
+        <strong id="progress">1/500</strong>
+        <span>Progress</span>
+      </div>
+    </section>
+
+    <main class="practice">
+      <button id="backBtn" class="back" type="button">← Back to quiz types</button>
+
+      <div class="practice-head">
+        <div>
+          <span id="modeLabel">Deutsch → English</span>
+          <h3 id="question">Was bedeutet dieses Wort?</h3>
+        </div>
+
+        <button id="skipBtn" class="skip">Skip →</button>
+      </div>
+
+      <div class="word-card">
+
+        <span id="category" class="category">Basics</span>
+
+        <div id="prompt" class="prompt">Hallo</div>
+
+        <div id="subPrompt" class="sub-prompt">
+          What does this mean?
+        </div>
+
+        <div id="answers" class="answers"></div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <button id="nextBtn" class="next" hidden>
+          Next word →
+        </button>
+
+      </div>
+
+    </main>
+
+    <footer>
+      <span>Lerne Deutsch</span>
+      <span>•</span>
+      <span id="wordCount">0 words</span>
+    </footer>
+  </section>
 
 </div>
 

@@ -631,9 +631,11 @@ if (words.length !== 500) {
    ========================================= */
 
 const modeButtons = document.querySelectorAll(".mode");
+const quizPickerEl = document.querySelector(".quiz-picker");
+const quizScreenEl = document.getElementById("quizScreen");
 
-const soundBtn = document.getElementById("soundBtn");
 const themeBtn = document.getElementById("themeBtn");
+const backBtn = document.getElementById("backBtn");
 const skipBtn = document.getElementById("skipBtn");
 const nextBtn = document.getElementById("nextBtn");
 
@@ -690,7 +692,6 @@ let score = 0;
 let streak = 0;
 
 let answered = false;
-let soundEnabled = true;
 
 
 /* =========================================
@@ -762,6 +763,8 @@ modeButtons.forEach(button => {
     });
 
     button.classList.add("active");
+    quizPickerEl.hidden = true;
+    quizScreenEl.hidden = false;
 
     score = 0;
     streak = 0;
@@ -771,6 +774,11 @@ modeButtons.forEach(button => {
     newDeck();
   });
 
+});
+
+backBtn.addEventListener("click", () => {
+  quizScreenEl.hidden = true;
+  quizPickerEl.hidden = false;
 });
 
 
@@ -1151,7 +1159,7 @@ function checkAnswer(answer) {
     feedbackEl.className =
       "feedback correct";
 
-    playSound("correct");
+    celebrateCorrectAnswer();
 
     const selectedButton =
       [...buttons].find(button =>
@@ -1180,8 +1188,6 @@ function checkAnswer(answer) {
     feedbackEl.className =
       "feedback wrong";
 
-    playSound("wrong");
-
     /*
       Highlight the user's wrong answer too.
     */
@@ -1201,6 +1207,28 @@ function checkAnswer(answer) {
   updateStats();
 
   nextBtn.hidden = false;
+}
+
+function celebrateCorrectAnswer() {
+  const colors = ["#f72585", "#007ba7", "#ffca3a", "#22a06b"];
+
+  for (let index = 0; index < 48; index++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.setAttribute("aria-hidden", "true");
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.width = `${6 + Math.random() * 6}px`;
+    piece.style.height = `${9 + Math.random() * 8}px`;
+    piece.style.backgroundColor =
+      colors[Math.floor(Math.random() * colors.length)];
+    piece.style.setProperty("--drift", `${Math.random() * 180 - 90}px`);
+    piece.style.setProperty("--rotation", `${Math.random() * 720 - 360}deg`);
+    piece.style.animationDuration = `${3.4 + Math.random() * 1.6}s`;
+    piece.style.animationDelay = `${Math.random() * 0.2}s`;
+
+    piece.addEventListener("animationend", () => piece.remove(), { once: true });
+    document.body.appendChild(piece);
+  }
 }
 
 
@@ -1223,8 +1251,6 @@ nextBtn.addEventListener("click", () => {
 skipBtn.addEventListener("click", () => {
 
   streak = 0;
-
-  playSound("skip");
 
   currentIndex++;
 
@@ -1251,7 +1277,7 @@ function updateStats() {
 
 
 /* =========================================
-   SOUND
+   THEME
    ========================================= */
 
 themeBtn.addEventListener("click", () => {
@@ -1261,109 +1287,15 @@ themeBtn.addEventListener("click", () => {
   applyTheme(nextTheme);
 });
 
-soundBtn.addEventListener("click", () => {
-
-  soundEnabled = !soundEnabled;
-
-  soundBtn.textContent =
-    soundEnabled ? "🔊" : "🔇";
-});
-
-
-function playSound(type) {
-
-  if (!soundEnabled) {
-    return;
-  }
-
-  const AudioContext =
-    window.AudioContext ||
-    window.webkitAudioContext;
-
-  if (!AudioContext) {
-    return;
-  }
-
-  const audioContext =
-    new AudioContext();
-
-  const oscillator =
-    audioContext.createOscillator();
-
-  const gain =
-    audioContext.createGain();
-
-  oscillator.connect(gain);
-
-  gain.connect(audioContext.destination);
-
-
-  if (type === "correct") {
-
-    oscillator.frequency.setValueAtTime(
-      600,
-      audioContext.currentTime
-    );
-
-    oscillator.frequency.setValueAtTime(
-      850,
-      audioContext.currentTime + 0.12
-    );
-
-  }
-
-  else if (type === "wrong") {
-
-    oscillator.frequency.setValueAtTime(
-      300,
-      audioContext.currentTime
-    );
-
-    oscillator.frequency.setValueAtTime(
-      180,
-      audioContext.currentTime + 0.15
-    );
-
-  }
-
-  else {
-
-    oscillator.frequency.setValueAtTime(
-      450,
-      audioContext.currentTime
-    );
-  }
-
-
-  gain.gain.setValueAtTime(
-    0.001,
-    audioContext.currentTime
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.15,
-    audioContext.currentTime + 0.02
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.001,
-    audioContext.currentTime + 0.25
-  );
-
-
-  oscillator.start();
-
-  oscillator.stop(
-    audioContext.currentTime + 0.25
-  );
-}
-
-
 /* =========================================
    KEYBOARD SHORTCUTS
    ========================================= */
 
 document.addEventListener("keydown", event => {
+
+  if (quizScreenEl.hidden) {
+    return;
+  }
 
   /*
     1, 2, 3, 4 select answer buttons.
